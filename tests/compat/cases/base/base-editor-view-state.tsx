@@ -74,6 +74,17 @@ export default function BaseEditorViewState() {
         }}
       />
       <View
+        testID="prepend"
+        style={{ height: 20 }}
+        onPress={async () => {
+          const at = { line: 1, column: 2 };
+          editor.setSelections([{ anchor: at, head: at }]);
+          value.set(`新\n${value()}`);
+          const { head } = (await editor.selections())[0];
+          read.set(`Caret: ${head.line}:${head.column}`);
+        }}
+      />
+      <View
         testID="switch-bare"
         style={{ height: 20 }}
         onPress={() => {

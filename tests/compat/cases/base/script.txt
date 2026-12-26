@@ -5067,6 +5067,9 @@ expect Top: 90 Folds: 70-80
 tap id:stale
 tap id:measure
 expect Top: 90 Folds: 70-80
+# A new first line moves the caret with its text.
+tap id:prepend
+expect Caret: 2:2
 
 # base-editor-props
 tap id:case-base-editor-props

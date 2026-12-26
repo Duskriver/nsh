@@ -581,12 +581,11 @@ impl Ed {
                 }
             }
             st.unechoed.clear();
-            let before = st.selections.clone();
-            let changes = st.buffer.set_text(value, &before, &before);
+            let st = &mut *st;
+            let changes = st.buffer.set_text(value, &mut st.selections);
             st.changed(&changes);
             st.reported = Some((st.buffer.version(), value.to_owned().into()));
             st.reported_pending = false;
-            let st = &mut *st;
             st.edit_log.reset(&st.buffer);
             changes
         };
@@ -1562,8 +1561,8 @@ impl Ed {
     pub(crate) fn set_text(&self, text: &str) {
         let changes = {
             let mut st = self.st.borrow_mut();
-            let before = st.selections.clone();
-            let changes = st.buffer.set_text(text, &before, &before);
+            let st = &mut *st;
+            let changes = st.buffer.set_text(text, &mut st.selections);
             st.unechoed.clear();
             st.reported_pending = false;
             st.changed(&changes);

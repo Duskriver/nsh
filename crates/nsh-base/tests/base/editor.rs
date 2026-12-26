@@ -5235,6 +5235,30 @@ fn editor_sink_accessibility_selection_rects_cover_only_visible_rows() {
 }
 
 #[test]
+fn replacing_a_value_keeps_the_caret_in_the_unchanged_suffix() {
+    for (controlled, button) in [(false, "id:set-bar"), (true, "id:parent-bar")] {
+        let mut app = start(HarnessProps {
+            controlled,
+            ..props("文 bar")
+        });
+        focus(&mut app);
+        keys(&mut app, &["end", "left"]);
+        see(&mut app, "Sel 0:4");
+        app.press(button).unwrap();
+        see(&mut app, "bar");
+        see(&mut app, "Sel 0:2");
+
+        focus(&mut app);
+        keys(&mut app, &["mod+z"]);
+        see(&mut app, "Sel 0:4");
+        keys(&mut app, &["mod+shift+z"]);
+        see(&mut app, "Sel 0:2");
+        app.type_text("id:editor", "!").unwrap();
+        see(&mut app, &value("ba!r"));
+    }
+}
+
+#[test]
 fn programmatic_text_replacement_updates_search_matches_selections_and_history() {
     // 1. Imperative `set_value` replacement.
     let mut app = start(props("foo bar foo"));

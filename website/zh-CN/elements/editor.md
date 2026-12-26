@@ -57,7 +57,7 @@ fn code() -> impl IntoElement {
 
 ## 文本
 
-- **受控**：传入 `value`，并在 `onChange` 中重新设置它，`onChange` 报告完整的新文本。应用修改的 `value`（加载了文件、格式化工具的输出）会作为一次可撤销的编辑替换文本，远离修改处的光标和折叠保持原位。
+- **受控**：传入 `value`，并在 `onChange` 中重新设置它，`onChange` 报告完整的新文本。应用修改的 `value`（加载了文件、格式化工具的输出）会作为一次可撤销的编辑替换文本，远离修改处的光标和折叠会跟随原来的文本。例如，在文档开头插入一行，第三行中间的光标就会移到第四行，列号不变。位于文档末尾的光标会尽量保留原来的偏移量。
 - **非受控**：传入 `defaultValue`，从 `onChange` 或 ref 的 `value()` 读取文本。
 
 如果应用自己保存一份文本（语法树、语言服务器的文档等），可以用 `onChange` 的 `edits` 更新它，不必对比前后两份文本：
@@ -702,7 +702,7 @@ const scrolled = signal(false);
 |---|---|
 | `focus()`、`blur()` | 获得焦点，或放弃焦点。 |
 | `value()` | `Promise<string>`：文本。 |
-| `setValue(value)` | 替换文本，作为一次可撤销的编辑。 |
+| `setValue(value)` | 替换文本，作为一次可撤销的编辑。和传入 `value` 一样，光标会跟随未改动的文本。 |
 | `insert(text)` | 在每个选区处原样输入 `text`（括号不会自动闭合）。 |
 | `edit(edits)` | 应用一组 `{ range, text }` 替换（范围指当前文本；与前一个重叠的会被跳过），作为撤销一次撤回的一步；选区随周围的文本移动。代码操作和格式化的编辑由它完成。 |
 | `selections()` | `Promise<EditorSelection[]>`：每个选区 `{ anchor, head }`，主选区（最新的）在最后。 |
